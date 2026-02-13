@@ -331,8 +331,20 @@ def build_comparison_xlsx(
     old_label: Optional[str] = None,
     new_label: Optional[str] = None,
 ) -> bytes:
+    table = build_comparison_table(old_pdf_bytes, new_pdf_bytes, old_label, new_label)
+    rows = [table["header"], *table["rows"]]
+    return _xlsx_bytes(rows)
+
+
+def build_comparison_table(
+    old_pdf_bytes: bytes,
+    new_pdf_bytes: bytes,
+    old_label: Optional[str] = None,
+    new_label: Optional[str] = None,
+) -> dict:
     old_bill = _parse_bill(old_pdf_bytes, old_label, "Old Bill")
     new_bill = _parse_bill(new_pdf_bytes, new_label, "New Bill")
-    rows = [["Item", old_bill.label, new_bill.label, "Change"]]
-    rows.extend(_build_rows(old_bill, new_bill))
-    return _xlsx_bytes(rows)
+    return {
+        "header": ["Item", old_bill.label, new_bill.label, "Change"],
+        "rows": _build_rows(old_bill, new_bill),
+    }

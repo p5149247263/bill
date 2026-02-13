@@ -28,10 +28,20 @@
           New Bill Label (optional)
           <input type="text" id="new_label" name="new_label" placeholder="February (1/14-2/11)" />
         </label>
-        <button type="submit" id="submit-btn">Generate Excel</button>
+        <div class="actions">
+          <button type="submit" id="preview-btn">Preview Table</button>
+          <button type="button" id="download-btn">Download Excel</button>
+        </div>
       </form>
 
       <p id="status" role="status" aria-live="polite"></p>
+
+      <section id="preview-section" class="preview hidden" aria-live="polite">
+        <h2>Comparison Preview</h2>
+        <div class="table-wrap">
+          <table id="preview-table"></table>
+        </div>
+      </section>
     </main>
 
     <script src="/app.js" defer></script>

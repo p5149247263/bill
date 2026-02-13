@@ -78,8 +78,59 @@ button:disabled {
   cursor: wait;
 }
 
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1;
+}
+
 #status {
   min-height: 22px;
   margin-top: 12px;
   font-weight: 600;
+}
+
+.preview {
+  margin-top: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  font-size: 14px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: #e8f1f9;
+  font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+  background: #fbfdff;
 }
